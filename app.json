@@ -4,24 +4,22 @@
     "slug": "evFlow_ai",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/EvFlow AI Neon App Logo.png",
     "scheme": "evflowai",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/EvFlow AI Neon App Logo.png"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#070912",
+        "foregroundImage": "./assets/EvFlow AI Neon App Logo.png"
       },
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/favicon.png",
+      "favicon": "./assets/EvFlow AI Neon App Logo.png",
       "bundler": "metro"
     },
     "plugins": [
@@ -29,9 +27,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "backgroundColor": "#070912",
+          "image": "./assets/EvFlow AI Neon App Logo.png",
+          "imageWidth": 176
         }
       ]
     ],
