@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { Image, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import type { NativeScrollEvent, NativeSyntheticEvent, ScrollView as ScrollViewType } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -84,7 +84,7 @@ export default function WelcomeScreen() {
     <View style={{ flex: 1, paddingTop: insets.top, paddingBottom: Math.max(insets.bottom, 12), backgroundColor: "#08080D" }}>
       <View style={{ height: 62, paddingHorizontal: 22, flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <View style={{ width: 13, height: 13, borderRadius: 7, backgroundColor: colors.primary, shadowColor: colors.primary, shadowOpacity: 0.8, shadowRadius: 8, elevation: 5 }} />
+          <Image source={require("../../assets/Neon Flow E-Icon with Sparkle.png")} accessibilityLabel="EvFlow AI app icon" resizeMode="contain" style={{ width: 25, height: 25, borderRadius: 8 }} />
           <Text style={{ color: colors.text, fontSize: 15, fontWeight: "600", fontStyle: "italic", letterSpacing: 0.2 }}>evflow <Text style={{ color: colors.accent, fontStyle: "normal", fontWeight: "700" }}>AI</Text></Text>
         </View>
         {activeIndex < slides.length - 1 ? (
@@ -122,10 +122,11 @@ export default function WelcomeScreen() {
         </View>
         <AppButton
           fullWidth
+          size="compact"
           radius={28}
           label={activeIndex === slides.length - 1 ? "Get Started" : "Continue"}
           onPress={() => activeIndex === slides.length - 1 ? finishOnboarding() : goTo(activeIndex + 1)}
-          style={{ backgroundColor: "#5428E8", borderColor: "#6339F1", minHeight: 50, shadowColor: "#5229E8", shadowOpacity: 0.28, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 6 }}
+          style={{ backgroundColor: "#5428E8", borderColor: "#6339F1", shadowColor: "#5229E8", shadowOpacity: 0.28, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 6 }}
         />
         <View style={{ height: 2, width: 46, borderRadius: 2, backgroundColor: "#3C3944", alignSelf: "center", marginTop: -14 }} />
       </View>
