@@ -1,0 +1,48 @@
+import { ActivityIndicator, Pressable, Text } from "react-native";
+import type { PressableProps } from "react-native";
+import { colors } from "../../constants/colors";
+
+export type AppButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export interface AppButtonProps extends Omit<PressableProps, "children" | "style"> {
+  label: string;
+  variant?: AppButtonVariant;
+  loading?: boolean;
+  fullWidth?: boolean;
+}
+
+const variants: Record<AppButtonVariant, { background: string; foreground: string; border: string }> = {
+  primary: { background: colors.primary, foreground: colors.text, border: colors.primary },
+  secondary: { background: colors.elevated, foreground: colors.text, border: colors.border },
+  ghost: { background: "transparent", foreground: colors.accent, border: "transparent" },
+  danger: { background: "#3A202B", foreground: colors.danger, border: "#633044" },
+};
+
+export function AppButton({ label, variant = "primary", loading = false, disabled = false, fullWidth = false, accessibilityLabel, ...props }: AppButtonProps) {
+  const palette = variants[variant];
+  const unavailable = disabled || loading;
+  return (
+    <Pressable
+      {...props}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ disabled: unavailable, busy: loading }}
+      disabled={unavailable}
+      style={({ pressed }) => ({
+        minHeight: 48,
+        minWidth: 48,
+        alignSelf: fullWidth ? "stretch" : "flex-start",
+        justifyContent: "center",
+        alignItems: "center",
+        flexDirection: "row",
+        paddingHorizontal: 18,
+        borderRadius: 14,
+        borderWidth: 1,
+        borderColor: palette.border,
+        backgroundColor: unavailable ? colors.elevated : palette.background,
+        opacity: unavailable ? 0.58 : pressed ? 0.82 : 1,
+      })}
+    >
+      {loading ? <ActivityIndicator color={palette.foreground} /> : <Text style={{ color: unavailable ? colors.muted : palette.foreground, fontSize: 15, fontWeight: "700" }}>{label}</Text>}
+    </Pressable>
+  );
+}
