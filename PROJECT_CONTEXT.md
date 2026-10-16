@@ -78,7 +78,13 @@ Create shared, typed components instead of rebuilding repeated UI. Components sh
 | `ConfirmDialog` | Delete and sign-out confirmation |
 | `TabBar` | Five primary destinations |
 
-Type props and callbacks with TypeScript. Include accessibility labels, disabled states, and adequate touch targets. Avoid premature optimization; profile before adding memoization or other performance complexity.
+The shared library keeps repeated UI consistent and makes the architecture easier to maintain and review in a portfolio. Follow these component design rules:
+
+- Type all props and callbacks with TypeScript.
+- Pass display data and actions into components through props; never hardcode mock records inside reusable components.
+- Provide variants on shared controls such as `AppButton` (primary, secondary, disabled, loading) instead of making one-off buttons for each screen.
+- Include accessibility labels, disabled states, and adequate touch targets.
+- Avoid unnecessary re-renders, but profile performance before introducing memoization or other optimization complexity.
 
 ## Suggested project organization
 
