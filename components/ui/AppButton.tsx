@@ -1,5 +1,5 @@
 import { ActivityIndicator, Pressable, Text } from "react-native";
-import type { PressableProps } from "react-native";
+import type { PressableProps, StyleProp, ViewStyle } from "react-native";
 import { colors } from "../../constants/colors";
 
 export type AppButtonVariant = "primary" | "secondary" | "ghost" | "danger";
@@ -8,6 +8,8 @@ export interface AppButtonProps extends Omit<PressableProps, "children" | "style
   variant?: AppButtonVariant;
   loading?: boolean;
   fullWidth?: boolean;
+  radius?: number;
+  style?: StyleProp<ViewStyle>;
 }
 
 const variants: Record<AppButtonVariant, { background: string; foreground: string; border: string }> = {
@@ -17,7 +19,7 @@ const variants: Record<AppButtonVariant, { background: string; foreground: strin
   danger: { background: "#3A202B", foreground: colors.danger, border: "#633044" },
 };
 
-export function AppButton({ label, variant = "primary", loading = false, disabled = false, fullWidth = false, accessibilityLabel, ...props }: AppButtonProps) {
+export function AppButton({ label, variant = "primary", loading = false, disabled = false, fullWidth = false, radius = 14, accessibilityLabel, style, ...props }: AppButtonProps) {
   const palette = variants[variant];
   const unavailable = disabled || loading;
   return (
@@ -27,7 +29,7 @@ export function AppButton({ label, variant = "primary", loading = false, disable
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ disabled: unavailable, busy: loading }}
       disabled={unavailable}
-      style={({ pressed }) => ({
+      style={({ pressed }) => [{
         minHeight: 48,
         minWidth: 48,
         alignSelf: fullWidth ? "stretch" : "flex-start",
@@ -35,12 +37,12 @@ export function AppButton({ label, variant = "primary", loading = false, disable
         alignItems: "center",
         flexDirection: "row",
         paddingHorizontal: 18,
-        borderRadius: 14,
+        borderRadius: radius,
         borderWidth: 1,
         borderColor: palette.border,
         backgroundColor: unavailable ? colors.elevated : palette.background,
         opacity: unavailable ? 0.58 : pressed ? 0.82 : 1,
-      })}
+      }, style]}
     >
       {loading ? <ActivityIndicator color={palette.foreground} /> : <Text style={{ color: unavailable ? colors.muted : palette.foreground, fontSize: 15, fontWeight: "700" }}>{label}</Text>}
     </Pressable>
