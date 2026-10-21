@@ -28,7 +28,7 @@ export default function SignInScreen() {
     setLoading(true);
     try {
       await createMockSession(email, remember);
-      router.replace("/");
+      router.replace("/(tabs)/index");
     } catch {
       setMessage("We couldn’t sign you in. Please try again.");
     } finally {
