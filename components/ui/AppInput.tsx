@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { Ref } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import type { TextInputProps } from "react-native";
 import { colors } from "../../constants/colors";
@@ -8,9 +9,10 @@ export interface AppInputProps extends TextInputProps {
   error?: string;
   hint?: string;
   passwordToggle?: boolean;
+  inputRef?: Ref<TextInput>;
 }
 
-export function AppInput({ label, error, hint, passwordToggle = false, secureTextEntry, accessibilityLabel, ...inputProps }: AppInputProps) {
+export function AppInput({ label, error, hint, passwordToggle = false, secureTextEntry, accessibilityLabel, inputRef, ...inputProps }: AppInputProps) {
   const [passwordVisible, setPasswordVisible] = useState(false);
   const isPassword = Boolean(secureTextEntry || passwordToggle);
   const showPassword = isPassword && !passwordVisible;
@@ -20,6 +22,7 @@ export function AppInput({ label, error, hint, passwordToggle = false, secureTex
       <View style={{ minHeight: 52, flexDirection: "row", alignItems: "center", borderWidth: 1, borderColor: error ? colors.danger : colors.border, borderRadius: 14, backgroundColor: colors.surface, paddingHorizontal: 14 }}>
         <TextInput
           {...inputProps}
+          ref={inputRef}
           accessibilityLabel={accessibilityLabel ?? label}
           secureTextEntry={showPassword}
           placeholderTextColor={colors.muted}

@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import type { TextInput } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppButton, AppInput } from "../../components";
@@ -9,6 +10,7 @@ import { createMockSession, isValidEmail } from "../../services/mockAuth";
 export default function SignInScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const passwordInput = useRef<TextInput>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
@@ -34,8 +36,8 @@ export default function SignInScreen() {
   }
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingTop: insets.top + 24, paddingBottom: Math.max(insets.bottom, 24) }}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: colors.background }}>
+      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "none"} contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingHorizontal: 24, paddingTop: insets.top + 24, paddingBottom: Math.max(insets.bottom, 24) }}>
         <View style={{ width: "100%", maxWidth: 430, alignSelf: "center" }}>
           <View style={{ alignItems: "center", marginBottom: 32 }}>
             <Image source={require("../../assets/EvFlow AI Neon App Logo.png")} accessibilityLabel="EvFlow AI logo" resizeMode="contain" style={{ width: 60, height: 60, borderRadius: 18, marginBottom: 20 }} />
@@ -43,8 +45,8 @@ export default function SignInScreen() {
             <Text style={{ color: colors.muted, fontSize: 14, marginTop: 8 }}>Sign in and get back into your flow.</Text>
           </View>
           <View style={{ gap: 18 }}>
-            <AppInput label="Email" value={email} onChangeText={(value) => { setEmail(value); setMessage(""); }} onBlur={() => setTouched(true)} placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" error={emailError} />
-            <AppInput label="Password" value={password} onChangeText={(value) => { setPassword(value); setMessage(""); }} placeholder="Enter your password" secureTextEntry passwordToggle autoCapitalize="none" autoComplete="current-password" />
+            <AppInput label="Email" value={email} onChangeText={(value) => { setEmail(value); setMessage(""); }} onBlur={() => setTouched(true)} placeholder="you@example.com" keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" error={emailError} returnKeyType="next" submitBehavior="submit" onSubmitEditing={() => passwordInput.current?.focus()} />
+            <AppInput inputRef={passwordInput} label="Password" value={password} onChangeText={(value) => { setPassword(value); setMessage(""); }} placeholder="Enter your password" secureTextEntry passwordToggle autoCapitalize="none" autoComplete="current-password" returnKeyType="done" submitBehavior="blurAndSubmit" onSubmitEditing={submit} />
             <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: -3 }}>
               <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: remember }} onPress={() => setRemember((value) => !value)} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 10 }}>
                 <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 1, borderColor: remember ? colors.primary : colors.border, backgroundColor: remember ? colors.primary : colors.surface, alignItems: "center", justifyContent: "center" }}>{remember ? <Text style={{ color: "white", fontSize: 13, fontWeight: "800" }}>✓</Text> : null}</View>
