@@ -3,7 +3,8 @@ import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, Vie
 import type { TextInput } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { AppButton, AppInput } from "../../components";
+import { AppInput } from "../../components";
+import { AuthPrimaryButton } from "../../components/auth/AuthFlowLayout";
 import { colors } from "../../constants/colors";
 import { createMockSession, isValidEmail } from "../../services/mockAuth";
 
@@ -55,7 +56,7 @@ export default function SignInScreen() {
               <Pressable accessibilityRole="link" onPress={() => router.push("/(auth)/forgot-password")} hitSlop={8} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>Forgot password?</Text></Pressable>
             </View>
             {message ? <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: 13, textAlign: "center" }}>{message}</Text> : null}
-            <AppButton label="Sign In" fullWidth loading={loading} disabled={!canSubmit} onPress={submit} style={{ backgroundColor: "#5428E8", borderColor: "#6339F1", shadowColor: "#5229E8", shadowOpacity: 0.25, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 5, marginTop: 2 }} />
+            <AuthPrimaryButton label="Sign In" loading={loading} disabled={!canSubmit} onPress={submit} />
             <Text style={{ color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: "center" }}>Demo mode · Any valid email and non-empty password will work.</Text>
           </View>
           <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 28, gap: 4 }}>

@@ -3,7 +3,7 @@ import { Image, Pressable, ScrollView, Text, View, useWindowDimensions } from "r
 import type { NativeScrollEvent, NativeSyntheticEvent, ScrollView as ScrollViewType } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { AppButton } from "../../components/ui/AppButton";
+import { AuthPrimaryButton } from "../../components/auth/AuthFlowLayout";
 import { colors } from "../../constants/colors";
 
 const slides = [
@@ -120,13 +120,9 @@ export default function WelcomeScreen() {
         <View accessibilityLabel={`Onboarding slide ${activeIndex + 1} of ${slides.length}`} style={{ height: 10, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7 }}>
           {slides.map((slide, index) => <View key={slide.title} style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: activeIndex === index ? "#F4F1FF" : "#34313D" }} />)}
         </View>
-        <AppButton
-          fullWidth
-          size="compact"
-          radius={28}
+        <AuthPrimaryButton
           label={activeIndex === slides.length - 1 ? "Get Started" : "Continue"}
           onPress={() => activeIndex === slides.length - 1 ? finishOnboarding() : goTo(activeIndex + 1)}
-          style={{ backgroundColor: "#5428E8", borderColor: "#6339F1", shadowColor: "#5229E8", shadowOpacity: 0.28, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 6 }}
         />
         <View style={{ height: 2, width: 46, borderRadius: 2, backgroundColor: "#3C3944", alignSelf: "center", marginTop: -14 }} />
       </View>
