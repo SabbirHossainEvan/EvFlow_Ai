@@ -52,7 +52,7 @@ export default function SignInScreen() {
                 <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 1, borderColor: remember ? colors.primary : colors.border, backgroundColor: remember ? colors.primary : colors.surface, alignItems: "center", justifyContent: "center" }}>{remember ? <Text style={{ color: "white", fontSize: 13, fontWeight: "800" }}>✓</Text> : null}</View>
                 <Text style={{ color: colors.muted, fontSize: 13 }}>Remember me</Text>
               </Pressable>
-              <Pressable accessibilityRole="button" onPress={() => setMessage("Password recovery will be available when authentication is connected.")} hitSlop={8} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>Forgot password?</Text></Pressable>
+              <Pressable accessibilityRole="link" onPress={() => router.push("/(auth)/forgot-password")} hitSlop={8} style={{ minHeight: 44, justifyContent: "center" }}><Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>Forgot password?</Text></Pressable>
             </View>
             {message ? <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: 13, textAlign: "center" }}>{message}</Text> : null}
             <AppButton label="Sign In" fullWidth loading={loading} disabled={!canSubmit} onPress={submit} style={{ backgroundColor: "#5428E8", borderColor: "#6339F1", shadowColor: "#5229E8", shadowOpacity: 0.25, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 5, marginTop: 2 }} />
