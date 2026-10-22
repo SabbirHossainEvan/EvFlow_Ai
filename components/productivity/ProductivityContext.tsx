@@ -37,6 +37,7 @@ type ProductivityContextValue = {
   updateTask: (id: string, task: Omit<ProductivityTask, "id" | "completed">) => void;
   deleteTask: (id: string) => void;
   toggleHabit: (id: string) => void;
+  addHabit: (title: string, detail: string) => void;
   addNote: (title: string, body: string) => void;
   toggleFocus: () => void;
 };
@@ -91,6 +92,7 @@ export function ProductivityProvider({ children }: { children: ReactNode }) {
     updateTask: (id, task) => setTasks((current) => current.map((item) => item.id === id ? { ...item, ...task } : item)),
     deleteTask: (id) => setTasks((current) => current.filter((item) => item.id !== id)),
     toggleHabit: (id) => setHabits((current) => current.map((habit) => habit.id === id ? { ...habit, completedToday: !habit.completedToday, streak: Math.max(0, habit.streak + (habit.completedToday ? -1 : 1)) } : habit)),
+    addHabit: (title, detail) => setHabits((current) => [...current, { id: `habit-${Date.now()}`, title, detail, streak: 0, completedToday: false }]),
     addNote: (title, body) => setNotes((current) => [{ id: `note-${Date.now()}`, title, body, createdAt: new Date().toISOString() }, ...current]),
     toggleFocus: () => setFocusActive((active) => !active),
   }), [tasks, habits, notes, focusMinutes, focusSecondsLeft, focusActive]);
