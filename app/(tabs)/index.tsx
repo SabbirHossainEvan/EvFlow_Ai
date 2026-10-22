@@ -22,7 +22,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { tasks, habits, notes, completedTasks, focusMinutes, focusSecondsLeft, focusActive, toggleTask, toggleHabit, toggleFocus, addTask, addNote } = useProductivity();
-  const [createMode, setCreateMode] = useState<"task" | "note" | null>(null);
+  const [createMode, setCreateMode] = useState<"task" | null>(null);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const taskCount = tasks.length;
   const focusTime = `${String(Math.floor(focusSecondsLeft / 60)).padStart(2, "0")}:${String(focusSecondsLeft % 60).padStart(2, "0")}`;
@@ -77,7 +77,7 @@ export default function HomeScreen() {
           <View style={{ flexDirection: "row", gap: 9 }}>
             {([
               { label: "Add Task", icon: "+", onPress: () => setCreateMode("task"), accent: true },
-              { label: "New Note", icon: "▤", onPress: () => setCreateMode("note"), accent: false },
+              { label: "Notes", icon: "▤", onPress: () => router.push("/notes/index"), accent: false },
               { label: "Ask AI", icon: "✦", onPress: () => router.push("/(tabs)/assistant"), accent: false },
             ] as const).map((action) => <Pressable key={action.label} accessibilityRole="button" onPress={action.onPress} style={{ flex: 1, minHeight: 76, alignItems: "center", justifyContent: "center", gap: 5, borderRadius: 17, borderWidth: 1, borderColor: action.accent ? "#5A3CA0" : colors.border, backgroundColor: action.accent ? "#21183A" : colors.surface }}><Text style={{ color: colors.accent, fontSize: 20, fontWeight: "600" }}>{action.icon}</Text><Text numberOfLines={1} style={{ color: colors.text, fontSize: 10, fontWeight: "700" }}>{action.label}</Text></Pressable>)}
           </View>

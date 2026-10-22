@@ -1,7 +1,6 @@
 import { Tabs } from "expo-router";
 import { Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ProductivityProvider } from "../../components/productivity/ProductivityContext";
 import { colors } from "../../constants/colors";
 
 const tabIcons: Record<string, string> = {
@@ -15,7 +14,6 @@ const tabIcons: Record<string, string> = {
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   return (
-    <ProductivityProvider>
       <Tabs
         screenOptions={({ route }) => ({
           headerShown: false,
@@ -40,6 +38,5 @@ export default function TabsLayout() {
         <Tabs.Screen name="habits" options={{ title: "Habits" }} />
         <Tabs.Screen name="insights" options={{ title: "Insights" }} />
       </Tabs>
-    </ProductivityProvider>
   );
 }

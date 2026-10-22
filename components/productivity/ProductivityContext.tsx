@@ -22,7 +22,7 @@ export type ProductivityHabit = {
   completedToday: boolean;
 };
 
-export type ProductivityNote = { id: string; title: string; body: string; createdAt: string };
+export type ProductivityNote = { id: string; title: string; body: string; tags: string[]; pinned: boolean; createdAt: string; updatedAt: string };
 
 type ProductivityContextValue = {
   tasks: ProductivityTask[];
@@ -39,6 +39,10 @@ type ProductivityContextValue = {
   toggleHabit: (id: string) => void;
   addHabit: (title: string, detail: string) => void;
   addNote: (title: string, body: string) => void;
+  createNote: (title: string, body: string, tags?: string[]) => string;
+  updateNote: (id: string, title: string, body: string, tags: string[]) => void;
+  deleteNote: (id: string) => void;
+  toggleNotePin: (id: string) => void;
   toggleFocus: () => void;
 };
 
@@ -93,7 +97,16 @@ export function ProductivityProvider({ children }: { children: ReactNode }) {
     deleteTask: (id) => setTasks((current) => current.filter((item) => item.id !== id)),
     toggleHabit: (id) => setHabits((current) => current.map((habit) => habit.id === id ? { ...habit, completedToday: !habit.completedToday, streak: Math.max(0, habit.streak + (habit.completedToday ? -1 : 1)) } : habit)),
     addHabit: (title, detail) => setHabits((current) => [...current, { id: `habit-${Date.now()}`, title, detail, streak: 0, completedToday: false }]),
-    addNote: (title, body) => setNotes((current) => [{ id: `note-${Date.now()}`, title, body, createdAt: new Date().toISOString() }, ...current]),
+    addNote: (title, body) => setNotes((current) => { const now = new Date().toISOString(); return [{ id: `note-${Date.now()}`, title, body, tags: [], pinned: false, createdAt: now, updatedAt: now }, ...current]; }),
+    createNote: (title, body, tags = []) => {
+      const now = new Date().toISOString();
+      const id = `note-${Date.now()}`;
+      setNotes((current) => [{ id, title, body, tags, pinned: false, createdAt: now, updatedAt: now }, ...current]);
+      return id;
+    },
+    updateNote: (id, title, body, tags) => setNotes((current) => current.map((note) => note.id === id ? { ...note, title, body, tags, updatedAt: new Date().toISOString() } : note)),
+    deleteNote: (id) => setNotes((current) => current.filter((note) => note.id !== id)),
+    toggleNotePin: (id) => setNotes((current) => current.map((note) => note.id === id ? { ...note, pinned: !note.pinned, updatedAt: new Date().toISOString() } : note)),
     toggleFocus: () => setFocusActive((active) => !active),
   }), [tasks, habits, notes, focusMinutes, focusSecondsLeft, focusActive]);
 
