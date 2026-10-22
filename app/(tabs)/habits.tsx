@@ -14,11 +14,11 @@ const groupIcons: Record<string, string> = { Personal: "◇", Health: "♡", Lea
 function HabitRow({ title, detail, streak, completed, onToggle }: { title: string; detail: string; streak: number; completed: boolean; onToggle: () => void }) {
   const tone = groupColors[detail] ?? colors.accent;
   const icon = groupIcons[detail] ?? "✦";
-  return <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: completed }} accessibilityLabel={`${completed ? "Mark incomplete" : "Complete"}: ${title}`} onPress={onToggle} style={({ pressed }) => ({ minHeight: 68, flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 16, borderWidth: 1, borderColor: completed ? "#3C3158" : colors.border, backgroundColor: pressed ? "#1D1C2D" : colors.surface, paddingHorizontal: 12, opacity: pressed ? 0.85 : 1 })}>
+  return <View style={{ width: "100%", minHeight: 68, flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 16, borderWidth: 1, borderColor: completed ? "#3C3158" : colors.border, backgroundColor: colors.surface, paddingHorizontal: 12 }}>
     <View style={{ width: 40, height: 40, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: `${tone}18` }}><Text style={{ color: tone, fontSize: 18, fontWeight: "700" }}>{icon}</Text></View>
-    <View style={{ flex: 1, gap: 3 }}><Text numberOfLines={1} style={{ color: colors.text, fontSize: 13, fontWeight: "700", textDecorationLine: completed ? "line-through" : "none" }}>{title}</Text><Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10 }}>{detail}{streak > 0 ? `  ·  ${streak} day streak` : ""}</Text></View>
-    <View style={{ width: 28, height: 28, borderRadius: 14, borderWidth: 1.5, borderColor: completed ? colors.primary : "#65647A", backgroundColor: completed ? colors.primary : "transparent", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "white", fontSize: 14, fontWeight: "900" }}>{completed ? "✓" : ""}</Text></View>
-  </Pressable>;
+    <View style={{ flex: 1, minWidth: 0, gap: 3 }}><Text numberOfLines={1} style={{ color: colors.text, fontSize: 13, fontWeight: "700", textDecorationLine: completed ? "line-through" : "none" }}>{title}</Text><Text numberOfLines={1} style={{ color: colors.muted, fontSize: 10 }}>{detail}{streak > 0 ? `  ·  ${streak} day streak` : ""}</Text></View>
+    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: completed }} accessibilityLabel={`${completed ? "Mark incomplete" : "Complete"}: ${title}`} onPress={onToggle} hitSlop={6} style={{ width: 40, height: 44, alignItems: "center", justifyContent: "center" }}><View style={{ width: 27, height: 27, borderRadius: 14, borderWidth: 1.5, borderColor: completed ? colors.primary : "#65647A", backgroundColor: completed ? colors.primary : "transparent", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "white", fontSize: 14, fontWeight: "900" }}>{completed ? "✓" : ""}</Text></View></Pressable>
+  </View>;
 }
 
 function HabitComposer({ visible, onClose, onCreate }: { visible: boolean; onClose: () => void; onCreate: (title: string, detail: string) => void }) {
@@ -29,16 +29,18 @@ function HabitComposer({ visible, onClose, onCreate }: { visible: boolean; onClo
   const close = () => { setTitle(""); setGroup(groupOptions[0]); setError(""); onClose(); };
   const create = () => { if (!title.trim()) { setError("Add a name for your habit."); return; } onCreate(title.trim(), group); close(); };
   return <Modal visible={visible} transparent animationType="slide" onRequestClose={close} statusBarTranslucent>
-    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(5,5,10,0.72)" }}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: "flex-end", backgroundColor: "rgba(5,5,10,0.72)" }}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close new habit form" onPress={close} style={{ position: "absolute", inset: 0 }} />
-      <View style={{ borderTopLeftRadius: 26, borderTopRightRadius: 26, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background, paddingHorizontal: 20, paddingTop: 12, paddingBottom: Math.max(insets.bottom, 18), gap: 16 }}>
-        <View style={{ width: 40, height: 4, borderRadius: 4, backgroundColor: colors.border, alignSelf: "center", marginBottom: 3 }} />
-        <View><Text accessibilityRole="header" style={{ color: colors.text, fontSize: 22, fontWeight: "800" }}>Create a habit</Text><Text style={{ color: colors.muted, fontSize: 12, marginTop: 4 }}>Start small. You can check in each day.</Text></View>
-        <View style={{ gap: 7 }}><Text style={{ color: colors.text, fontSize: 12, fontWeight: "700" }}>Habit name</Text><TextInput autoFocus value={title} onChangeText={(value) => { setTitle(value); setError(""); }} placeholder="e.g. Take a short walk" placeholderTextColor={colors.muted} maxLength={60} returnKeyType="done" onSubmitEditing={create} style={{ minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: 14, backgroundColor: colors.surface, color: colors.text, paddingHorizontal: 13, fontSize: 14 }} /></View>
-        <View style={{ gap: 8 }}><Text style={{ color: colors.text, fontSize: 12, fontWeight: "700" }}>Category</Text><View style={{ flexDirection: "row", flexWrap: "wrap", gap: 7 }}>{groupOptions.map((item) => { const selected = item === group; return <Pressable key={item} accessibilityRole="radio" accessibilityState={{ selected }} onPress={() => setGroup(item)} style={{ minHeight: 38, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: selected ? colors.primary : colors.border, backgroundColor: selected ? "#241A3E" : colors.surface, justifyContent: "center" }}><Text style={{ color: selected ? colors.accent : colors.muted, fontSize: 11, fontWeight: "700" }}>{item}</Text></Pressable>; })}</View></View>
-        {error ? <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: 12 }}>{error}</Text> : null}
-        <AppButton label="Create Habit" fullWidth onPress={create} />
-        <AppButton label="Cancel" variant="secondary" fullWidth onPress={close} />
+      <View style={{ maxHeight: "86%", borderTopLeftRadius: 26, borderTopRightRadius: 26, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background, paddingHorizontal: 20, paddingTop: 12, paddingBottom: Math.max(insets.bottom, 18) }}>
+        <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"} contentContainerStyle={{ gap: 16, paddingBottom: 4 }}>
+          <View style={{ width: 40, height: 4, borderRadius: 4, backgroundColor: colors.border, alignSelf: "center", marginBottom: 3 }} />
+          <View><Text accessibilityRole="header" style={{ color: colors.text, fontSize: 22, fontWeight: "800" }}>Create a habit</Text><Text style={{ color: colors.muted, fontSize: 12, marginTop: 4 }}>Start small. You can check in each day.</Text></View>
+          <View style={{ gap: 7 }}><Text style={{ color: colors.text, fontSize: 12, fontWeight: "700" }}>Habit name</Text><TextInput value={title} onChangeText={(value) => { setTitle(value); setError(""); }} placeholder="e.g. Take a short walk" placeholderTextColor={colors.muted} maxLength={60} returnKeyType="done" onSubmitEditing={create} style={{ minHeight: 48, borderWidth: 1, borderColor: colors.border, borderRadius: 14, backgroundColor: colors.surface, color: colors.text, paddingHorizontal: 13, fontSize: 14 }} /></View>
+          <View style={{ gap: 8 }}><Text style={{ color: colors.text, fontSize: 12, fontWeight: "700" }}>Category</Text><View style={{ flexDirection: "row", flexWrap: "wrap", gap: 7 }}>{groupOptions.map((item) => { const selected = item === group; return <Pressable key={item} accessibilityRole="radio" accessibilityState={{ selected }} onPress={() => setGroup(item)} style={{ minHeight: 38, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: selected ? colors.primary : colors.border, backgroundColor: selected ? "#241A3E" : colors.surface, justifyContent: "center" }}><Text style={{ color: selected ? colors.accent : colors.muted, fontSize: 11, fontWeight: "700" }}>{item}</Text></Pressable>; })}</View></View>
+          {error ? <Text accessibilityRole="alert" style={{ color: colors.danger, fontSize: 12 }}>{error}</Text> : null}
+          <AppButton label="Create Habit" fullWidth onPress={create} />
+          <AppButton label="Cancel" variant="secondary" fullWidth onPress={close} />
+        </ScrollView>
       </View>
     </KeyboardAvoidingView>
   </Modal>;
