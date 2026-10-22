@@ -32,7 +32,7 @@ export default function NoteDetailsScreen() {
   }), [navigation, isDirty]);
 
   if (!isNew && !note) {
-    return <View style={{ flex: 1, backgroundColor: colors.background, justifyContent: "center", alignItems: "center", padding: 24, gap: 12 }}><Text style={{ color: colors.text, fontSize: 18, fontWeight: "800" }}>Note not found</Text><AppButton label="Back to Notes" onPress={() => router.replace("/notes/index")} /></View>;
+    return <View style={{ flex: 1, backgroundColor: colors.background, justifyContent: "center", alignItems: "center", padding: 24, gap: 12 }}><Text style={{ color: colors.text, fontSize: 18, fontWeight: "800" }}>Note not found</Text><AppButton label="Back to Notes" onPress={() => router.replace("/notes" as import("expo-router").Href)} /></View>;
   }
 
   const save = () => {
@@ -43,11 +43,11 @@ export default function NoteDetailsScreen() {
     else updateNote(id!, cleanTitle, cleanBody, tags);
     savedRef.current = true;
     setBaseline(JSON.stringify([cleanTitle, cleanBody, tags]));
-    router.replace("/notes/index");
+    router.replace("/notes" as import("expo-router").Href);
   };
   const remove = () => {
     if (!note) return;
-    Alert.alert("Delete note?", `“${note.title}” will be deleted.`, [{ text: "Cancel", style: "cancel" }, { text: "Delete", style: "destructive", onPress: () => { savedRef.current = true; deleteNote(note.id); router.replace("/notes/index"); } }]);
+    Alert.alert("Delete note?", `“${note.title}” will be deleted.`, [{ text: "Cancel", style: "cancel" }, { text: "Delete", style: "destructive", onPress: () => { savedRef.current = true; deleteNote(note.id); router.replace("/notes" as import("expo-router").Href); } }]);
   };
 
   return <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1, backgroundColor: colors.background }}>
