@@ -31,7 +31,7 @@ export default function SignUpScreen() {
     setLoading(true);
     try {
       await createMockSession(email, true);
-      router.replace("/(tabs)/index");
+      router.replace("/(tabs)");
     } catch {
       setMessage("We couldn’t create your account. Please try again.");
     } finally {
