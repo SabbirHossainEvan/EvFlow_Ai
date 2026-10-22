@@ -10,7 +10,7 @@ type CreateItemModalProps = {
   visible: boolean;
   mode: "task" | "note";
   onClose: () => void;
-  onCreateTask: (title: string, priority: Priority) => void;
+  onCreateTask: (task: { title: string; priority: Priority; dueLabel: string }) => void;
   onCreateNote: (title: string, body: string) => void;
 };
 
@@ -35,7 +35,7 @@ export function CreateItemModal({ visible, mode, onClose, onCreateTask, onCreate
       setError(isTask ? "Give your task a name first." : "Add a title for your note.");
       return;
     }
-    if (isTask) onCreateTask(title.trim(), priority);
+    if (isTask) onCreateTask({ title: title.trim(), priority, dueLabel: "Today" });
     else onCreateNote(title.trim(), body.trim());
     close();
   }

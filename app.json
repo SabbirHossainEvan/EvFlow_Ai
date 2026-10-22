@@ -31,7 +31,8 @@
           "image": "./assets/EvFlow AI Neon App Logo.png",
           "imageWidth": 176
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

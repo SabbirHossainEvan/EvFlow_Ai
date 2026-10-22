@@ -8,6 +8,10 @@ export type ProductivityTask = {
   priority: Priority;
   dueLabel: string;
   completed: boolean;
+  description?: string;
+  dueDate?: string;
+  category?: string;
+  reminder?: boolean;
 };
 
 export type ProductivityHabit = {
@@ -29,7 +33,9 @@ type ProductivityContextValue = {
   focusSecondsLeft: number;
   focusActive: boolean;
   toggleTask: (id: string) => void;
-  addTask: (title: string, priority: Priority) => void;
+  addTask: (task: Omit<ProductivityTask, "id" | "completed">) => void;
+  updateTask: (id: string, task: Omit<ProductivityTask, "id" | "completed">) => void;
+  deleteTask: (id: string) => void;
   toggleHabit: (id: string) => void;
   addNote: (title: string, body: string) => void;
   toggleFocus: () => void;
@@ -81,7 +87,9 @@ export function ProductivityProvider({ children }: { children: ReactNode }) {
     focusSecondsLeft,
     focusActive,
     toggleTask: (id) => setTasks((current) => current.map((task) => task.id === id ? { ...task, completed: !task.completed } : task)),
-    addTask: (title, priority) => setTasks((current) => [...current, { id: `task-${Date.now()}`, title, priority, dueLabel: "Today", completed: false }]),
+    addTask: (task) => setTasks((current) => [...current, { ...task, id: `task-${Date.now()}`, completed: false }]),
+    updateTask: (id, task) => setTasks((current) => current.map((item) => item.id === id ? { ...item, ...task } : item)),
+    deleteTask: (id) => setTasks((current) => current.filter((item) => item.id !== id)),
     toggleHabit: (id) => setHabits((current) => current.map((habit) => habit.id === id ? { ...habit, completedToday: !habit.completedToday, streak: Math.max(0, habit.streak + (habit.completedToday ? -1 : 1)) } : habit)),
     addNote: (title, body) => setNotes((current) => [{ id: `note-${Date.now()}`, title, body, createdAt: new Date().toISOString() }, ...current]),
     toggleFocus: () => setFocusActive((active) => !active),
