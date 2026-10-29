@@ -8,6 +8,7 @@ import { TaskCard } from "../../components/tasks/TaskCard";
 import { AppButton } from "../../components/ui/AppButton";
 import { CreateItemModal } from "../../components/productivity/CreateItemModal";
 import { useProductivity } from "../../components/productivity/ProductivityContext";
+import { useProfileSettings } from "../../components/profile/ProfileSettingsContext";
 import { colors } from "../../constants/colors";
 
 function SectionHeading({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
@@ -22,6 +23,7 @@ export default function HomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { tasks, habits, notes, completedTasks, focusMinutes, focusSecondsLeft, focusActive, toggleTask, toggleHabit, toggleFocus, addTask, addNote } = useProductivity();
+  const { name } = useProfileSettings();
   const [createMode, setCreateMode] = useState<"task" | null>(null);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const taskCount = tasks.length;
@@ -38,7 +40,7 @@ export default function HomeScreen() {
           </View>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
             <Pressable accessibilityRole="button" accessibilityLabel="Notifications" onPress={() => setNotificationsOpen(true)} style={{ width: 44, height: 44, borderRadius: 15, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" }}><NotificationBell /><View style={{ position: "absolute", top: 9, right: 10, width: 7, height: 7, borderRadius: 4, backgroundColor: colors.primary }} /></Pressable>
-            <View accessibilityLabel="Alex’s avatar" style={{ width: 44, height: 44, borderRadius: 16, borderWidth: 1, borderColor: "#6845B8", backgroundColor: "#281D43", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.accent, fontSize: 14, fontWeight: "800" }}>A</Text></View>
+            <Pressable accessibilityRole="button" accessibilityLabel="Open profile and settings" onPress={() => router.push("/profile")} style={{ width: 44, height: 44, borderRadius: 16, borderWidth: 1, borderColor: "#6845B8", backgroundColor: "#281D43", alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.accent, fontSize: 14, fontWeight: "800" }}>{name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("") || "A"}</Text></Pressable>
           </View>
         </View>
 
