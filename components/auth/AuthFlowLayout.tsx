@@ -1,6 +1,6 @@
 import { useState, type ReactNode, type Ref } from "react";
 import { ActivityIndicator, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import type { PressableProps, TextInputProps } from "react-native";
+import type { PressableProps, TextInputInstance, TextInputProps } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -50,7 +50,7 @@ type AuthFieldProps = Omit<TextInputProps, "secureTextEntry"> & {
   label: string;
   error?: string;
   secure?: boolean;
-  inputRef?: Ref<TextInput>;
+  inputRef?: Ref<TextInputInstance>;
   inputClassName?: string;
 };
 

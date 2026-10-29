@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Image, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
-import type { NativeScrollEvent, NativeSyntheticEvent, ScrollView as ScrollViewType } from "react-native";
+import type { NativeScrollEvent, NativeSyntheticEvent, ScrollViewInstance } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AuthPrimaryButton } from "../../components/auth/AuthFlowLayout";
@@ -63,7 +63,7 @@ export default function WelcomeScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const scrollRef = useRef<ScrollViewType>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   function finishOnboarding() {

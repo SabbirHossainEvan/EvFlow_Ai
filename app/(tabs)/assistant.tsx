@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import type { ScrollView as ScrollViewRef } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useProductivity } from "../../components/productivity/ProductivityContext";
 import { assistantService } from "../../components/assistant/assistantService";
@@ -19,7 +19,7 @@ function TypingIndicator() {
 
 export default function AssistantScreen() {
   const insets = useSafeAreaInsets();
-  const scrollRef = useRef<ScrollViewRef>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const requestId = useRef(0);
   const { tasks, completedTasks } = useProductivity();
   const [draft, setDraft] = useState("");

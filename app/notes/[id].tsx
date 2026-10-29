@@ -22,7 +22,7 @@ export default function NoteDetailsScreen() {
   const tags = useMemo(() => tagText.split(",").map((tag) => tag.trim()).filter(Boolean), [tagText]);
   const isDirty = useMemo(() => JSON.stringify([title, body, tags]) !== baseline, [title, body, tags, baseline]);
 
-  useEffect(() => navigation.addListener("beforeRemove", (event) => {
+  useEffect(() => navigation.addListener("beforeRemove" as never, (event: { preventDefault: () => void; data: { action: Parameters<typeof navigation.dispatch>[0] } }) => {
     if (!isDirty || savedRef.current) return;
     event.preventDefault();
     Alert.alert("Discard unsaved changes?", "Your edits haven’t been saved yet.", [

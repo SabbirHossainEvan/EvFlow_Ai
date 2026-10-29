@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
-import type { TextInput } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppInput } from "../../components";
@@ -11,8 +11,8 @@ import { createMockSession, isValidEmail } from "../../services/mockAuth";
 export default function SignUpScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const passwordInput = useRef<TextInput>(null);
-  const confirmPasswordInput = useRef<TextInput>(null);
+  const passwordInput = useRef<TextInputInstance>(null);
+  const confirmPasswordInput = useRef<TextInputInstance>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");

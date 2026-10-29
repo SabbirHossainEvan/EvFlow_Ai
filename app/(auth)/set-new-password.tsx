@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { TextInput } from "react-native";
+import type { TextInputInstance } from "react-native";
 import { Text, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { AuthField, AuthFlowLayout, AuthNotice, AuthPrimaryButton } from "../../components/auth/AuthFlowLayout";
@@ -8,7 +8,7 @@ export default function SetNewPasswordScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ email?: string | string[] }>();
   const email = Array.isArray(params.email) ? params.email[0] : params.email;
-  const confirmInput = useRef<TextInput>(null);
+  const confirmInput = useRef<TextInputInstance>(null);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [touched, setTouched] = useState(false);

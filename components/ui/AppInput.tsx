@@ -1,7 +1,6 @@
 import { useState } from "react";
 import type { Ref } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
-import type { TextInputProps } from "react-native";
+import { Pressable, Text, TextInput, View, type TextInputInstance, type TextInputProps } from "react-native";
 import { colors } from "../../constants/colors";
 
 export interface AppInputProps extends TextInputProps {
@@ -9,7 +8,7 @@ export interface AppInputProps extends TextInputProps {
   error?: string;
   hint?: string;
   passwordToggle?: boolean;
-  inputRef?: Ref<TextInput>;
+  inputRef?: Ref<TextInputInstance>;
 }
 
 export function AppInput({ label, error, hint, passwordToggle = false, secureTextEntry, accessibilityLabel, inputRef, ...inputProps }: AppInputProps) {
