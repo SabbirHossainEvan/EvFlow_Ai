@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Alert, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { router, useRouter } from "expo-router";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useProductivity, type ProductivityNote } from "../../components/productivity/ProductivityContext";
 import { colors } from "../../constants/colors";
 
@@ -29,7 +29,6 @@ function NoteCard({ note, onOpen, onPin, onDelete }: { note: ProductivityNote; o
 }
 
 export default function NotesScreen() {
-  const insets = useSafeAreaInsets();
   const nav = useRouter();
   const { notes, toggleNotePin, deleteNote } = useProductivity();
   const [query, setQuery] = useState("");
@@ -40,14 +39,14 @@ export default function NotesScreen() {
   const openNote = (id: string) => nav.push({ pathname: "/notes/[id]", params: { id } });
   const newNote = () => nav.push({ pathname: "/notes/[id]", params: { id: "new" } });
 
-  return <View style={{ flex: 1, backgroundColor: colors.background }}>
-    <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 100, paddingHorizontal: 20, gap: 18 }}>
+  return <SafeAreaView edges={["top", "right", "bottom", "left"]} style={{ flex: 1, backgroundColor: colors.background }}>
+    <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: 12, paddingBottom: 20, paddingHorizontal: 20, gap: 18 }}>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}><View><Text style={{ color: colors.muted, fontSize: 11, fontWeight: "700", letterSpacing: 0.8 }}>CAPTURE WHAT MATTERS</Text><Text accessibilityRole="header" style={{ color: colors.text, fontSize: 28, fontWeight: "800", marginTop: 3 }}>Notes</Text><Text style={{ color: colors.muted, fontSize: 12, marginTop: 4 }}>{notes.length} note{notes.length === 1 ? "" : "s"} · ideas, reflections, and plans</Text></View><Pressable accessibilityRole="button" accessibilityLabel="Back to home" onPress={() => router.replace("/(tabs)")} style={{ width: 42, height: 42, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center" }}><Text style={{ color: colors.accent, fontSize: 20 }}>⌂</Text></Pressable></View>
       <View style={{ minHeight: 48, flexDirection: "row", alignItems: "center", gap: 9, borderWidth: 1, borderColor: colors.border, borderRadius: 15, backgroundColor: colors.surface, paddingHorizontal: 13 }}><Text style={{ color: colors.muted, fontSize: 18 }}>⌕</Text><TextInput value={query} onChangeText={setQuery} placeholder="Search title, content, or tags" placeholderTextColor={colors.muted} returnKeyType="search" style={{ flex: 1, color: colors.text, fontSize: 13, paddingVertical: 10 }} />{query ? <Pressable onPress={() => setQuery("")} hitSlop={8}><Text style={{ color: colors.muted, fontSize: 17 }}>×</Text></Pressable> : null}</View>
       {pinned.length ? <View style={{ gap: 10 }}><View style={{ flexDirection: "row", alignItems: "center", gap: 7 }}><Text style={{ color: colors.accent, fontSize: 13 }}>◆</Text><Text style={{ color: colors.text, fontSize: 15, fontWeight: "800" }}>Pinned</Text></View>{pinned.map((note) => <NoteCard key={note.id} note={note} onOpen={() => openNote(note.id)} onPin={() => toggleNotePin(note.id)} onDelete={() => removeNote(note)} />)}</View> : null}
       <View style={{ gap: 10 }}><Text style={{ color: colors.text, fontSize: 15, fontWeight: "800" }}>{pinned.length ? "Recent notes" : "Your notes"}</Text>{others.map((note) => <NoteCard key={note.id} note={note} onOpen={() => openNote(note.id)} onPin={() => toggleNotePin(note.id)} onDelete={() => removeNote(note)} />)}</View>
       {matching.length === 0 ? <View style={{ minHeight: 220, borderRadius: 20, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignItems: "center", justifyContent: "center", padding: 24, gap: 8 }}><Text style={{ color: colors.accent, fontSize: 30 }}>{query ? "⌕" : "▤"}</Text><Text style={{ color: colors.text, fontSize: 16, fontWeight: "800" }}>{query ? "No matching notes" : "Start with a blank page"}</Text><Text style={{ color: colors.muted, fontSize: 12, lineHeight: 18, textAlign: "center" }}>{query ? "Try a different title, phrase, or tag." : "Save a thought, plan, or reflection. Your notes stay on this device for this demo."}</Text></View> : null}
     </ScrollView>
-    <Pressable accessibilityRole="button" onPress={newNote} style={({ pressed }) => ({ position: "absolute", right: 20, bottom: Math.max(insets.bottom, 14) + 12, minHeight: 54, paddingHorizontal: 19, borderRadius: 18, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, backgroundColor: colors.primary, elevation: 7, opacity: pressed ? 0.86 : 1 })}><Text style={{ color: "white", fontSize: 22, fontWeight: "500" }}>＋</Text><Text style={{ color: "white", fontSize: 13, fontWeight: "800" }}>New note</Text></Pressable>
-  </View>;
+    <Pressable accessibilityRole="button" accessibilityLabel="Create a new note" onPress={newNote} style={({ pressed }) => ({ width: 220, minHeight: 56, alignSelf: "center", marginBottom: 12, borderRadius: 17, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 10, backgroundColor: pressed ? "#7647E8" : colors.primary, elevation: 4, shadowColor: colors.primary, shadowOpacity: 0.24, shadowRadius: 10, shadowOffset: { width: 0, height: 4 } })}><View style={{ width: 30, height: 30, borderRadius: 10, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.18)" }}><Text style={{ color: "white", fontSize: 20, lineHeight: 23, fontWeight: "500" }}>＋</Text></View><Text style={{ color: "white", fontSize: 14, fontWeight: "800" }}>New note</Text></Pressable>
+  </SafeAreaView>;
 }
