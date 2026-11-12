@@ -11,6 +11,7 @@
       "icon": "./assets/EvFlow AI Neon App Logo.png"
     },
     "android": {
+      "package": "com.evflowai.app",
       "adaptiveIcon": {
         "backgroundColor": "#070912",
         "foregroundImage": "./assets/EvFlow AI Neon App Logo.png"
