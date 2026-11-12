@@ -7,7 +7,7 @@ import { assistantService } from "../../components/assistant/assistantService";
 import { colors } from "../../constants/colors";
 
 type Message = { id: string; role: "assistant" | "user"; text: string };
-const suggestions = ["Plan my day", "Break down a project", "Improve my focus", "Create a weekly plan"];
+const suggestions = ["Help me prioritize", "I feel overwhelmed", "Improve my focus", "Build a better habit", "Plan my week", "How do I get started?"];
 const welcome: Message = { id: "welcome", role: "assistant", text: "Hi Alex! I can help you think through your tasks, focus, or plans. What would you like to work on?" };
 
 function TypingIndicator() {
