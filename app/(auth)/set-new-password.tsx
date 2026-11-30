@@ -76,6 +76,7 @@ export default function SetNewPasswordScreen() {
           <AuthPrimaryButton label="Update password" disabled={!canSubmit} onPress={submit} />
         </View>
       )}
+      
     </AuthFlowLayout>
   );
 }
